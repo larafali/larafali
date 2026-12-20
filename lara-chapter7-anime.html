@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lara Stefania — 7 Anime & Sketch Ledger (A4 Editorial Edition)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  :root {
+    --bg-canvas: #EDEAE4;
+    --paper: #FAF8F5;
+    --ink-primary: #1F1D1B;
+    --ink-secondary: #58524C;
+    --accent-gold: #B48A4E;
+    --accent-plum: #7C527A;
+    --tint-warm: #F2EDE4;
+    --tint-plum: #F4EEF4;
+    --border-subtle: #E2DBD0;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 16px;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .toolbar {
+    width: 210mm;
+    max-width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    padding: 10px 16px;
+    background: #FFFFFF;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    font-size: 13px;
+  }
+
+  .toolbar span { color: var(--ink-secondary); font-weight: 500; }
+
+  .btn-print {
+    background: var(--ink-primary);
+    color: #FFFFFF;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-print:hover { background: var(--accent-plum); }
+
+  .a4-page {
+    width: 210mm;
+    height: 297mm;
+    background: var(--paper);
+    box-shadow: 0 12px 36px rgba(31, 29, 27, 0.14);
+    display: grid;
+    grid-template-rows: 2fr 1fr;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid #DCD5C9;
+  }
+
+  .top-section {
+    padding: 11mm 14mm 8mm 14mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-bottom: 1.5px solid var(--accent-gold);
+  }
+
+  .header-ribbon {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 9.5px;
+    text-transform: uppercase;
+    letter-spacing: 1.8px;
+    color: var(--accent-gold);
+    font-weight: 700;
+    padding-bottom: 5px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .hero-block {
+    margin-top: 6px;
+    display: grid;
+    grid-template-columns: 1.38fr 0.62fr;
+    gap: 14px;
+    align-items: start;
+  }
+
+  .hero-title h1 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.06;
+    color: var(--ink-primary);
+    letter-spacing: -0.3px;
+  }
+
+  .hero-title .subtitle {
+    margin-top: 4px;
+    font-size: 11.4px;
+    color: var(--ink-secondary);
+    line-height: 1.4;
+  }
+
+  .facts-card {
+    background: #FFFFFF;
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 8px 11px;
+    font-size: 10px;
+  }
+
+  .facts-card h3 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink-primary);
+    border-bottom: 1px solid var(--border-subtle);
+    padding-bottom: 3px;
+    margin-bottom: 4px;
+  }
+
+  .fact-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 2.5px;
+    line-height: 1.28;
+  }
+  .fact-label { color: var(--ink-secondary); font-weight: 600; }
+  .fact-val { color: var(--ink-primary); text-align: right; font-weight: 500; }
+
+  .section-heading {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--ink-primary);
+    margin: 6px 0 5px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-heading::after { content: ""; flex: 1; height: 1px; background: var(--border-subtle); }
+
+  /* 8-Image Gallery Grid (4x2) */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+
+  .gallery-card {
+    background: #FFFFFF;
+    border: 1px solid var(--border-subtle);
+    border-radius: 7px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.2s, transform 0.15s;
+  }
+  .gallery-card:hover {
+    border-color: var(--accent-plum);
+    transform: translateY(-1px);
+  }
+
+  .gallery-thumb {
+    height: 82px;
+    background: linear-gradient(135deg, #F4EEF4 0%, #ECE6DC 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .gallery-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: relative;
+    z-index: 2;
+  }
+
+  .thumb-fallback {
+    position: absolute;
+    z-index: 1;
+    text-align: center;
+    color: var(--accent-plum);
+    font-family: 'Cormorant Garamond', serif;
+  }
+  .thumb-fallback span { display: block; font-size: 18px; font-weight: 700; line-height: 1.05; }
+  .thumb-fallback small {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 7px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--ink-secondary);
+  }
+
+  .gallery-meta {
+    padding: 4px 7px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 8.5px;
+  }
+  .gallery-meta strong { color: var(--ink-primary); font-weight: 700; }
+  .gallery-meta span { color: var(--accent-plum); font-weight: 600; }
+
+  .synergy-bar {
+    background: var(--tint-warm);
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    padding: 6px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 9.8px;
+    color: var(--ink-secondary);
+  }
+  .synergy-bar strong { color: var(--ink-primary); }
+
+  .media-link {
+    font-size: 9.5px;
+    font-weight: 600;
+    color: var(--accent-gold);
+    text-decoration: none;
+  }
+  .media-link:hover { text-decoration: underline; }
+
+  /* BOTTOM 1/3: SKETCH LEDGER & ANIME ARCHIVE FOOTER */
+  .teacher-footer {
+    background: linear-gradient(135deg, #F4EFE6 0%, #EDE5E9 100%);
+    padding: 9mm 14mm 9mm 14mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .tribute-eyebrow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: var(--accent-plum);
+    margin-bottom: 6px;
+  }
+
+  .tribute-grid {
+    display: grid;
+    grid-template-columns: 78px 1fr 84px;
+    gap: 14px;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(180, 138, 78, 0.35);
+    border-radius: 10px;
+    padding: 10px 14px;
+  }
+
+  .photo-wrap {
+    width: 78px;
+    height: 92px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 2px solid var(--accent-gold);
+    background: #2C2723;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .photo-wrap img { width: 100%; height: 100%; object-fit: cover; position: relative; z-index: 2; }
+  .monogram {
+    position: absolute;
+    z-index: 1;
+    text-align: center;
+    color: #F5EFE6;
+    font-family: 'Cormorant Garamond', serif;
+  }
+  .monogram span { display: block; font-size: 18px; font-weight: 700; color: var(--accent-gold); }
+  .monogram small { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 7px; text-transform: uppercase; opacity: 0.85; }
+
+  .bio h3 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 18.5px;
+    font-weight: 700;
+    color: var(--ink-primary);
+    line-height: 1.15;
+  }
+  .bio .role-tag {
+    font-size: 9.4px;
+    font-weight: 700;
+    color: var(--accent-gold);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 4px;
+  }
+  .bio p { font-size: 9.9px; line-height: 1.42; color: var(--ink-secondary); }
+  .footer-links { margin-top: 5px; display: flex; flex-wrap: wrap; gap: 12px; font-size: 9.4px; font-weight: 600; }
+  .footer-links a { color: var(--ink-primary); text-decoration: none; border-bottom: 1px solid var(--accent-gold); }
+
+  .qr-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #FFFFFF;
+    padding: 6px;
+    border-radius: 8px;
+    border: 1px solid var(--border-subtle);
+    text-align: center;
+  }
+  #qrcode-ch7 { width: 62px; height: 62px; }
+  #qrcode-ch7 img, #qrcode-ch7 canvas { width: 62px !important; height: 62px !important; }
+  .qr-caption { margin-top: 4px; font-size: 7.4px; font-weight: 700; letter-spacing: 0.4px; color: var(--ink-primary); text-transform: uppercase; }
+
+  .bottom-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 9px;
+    color: var(--ink-secondary);
+    padding-top: 4px;
+  }
+
+  @media print {
+    @page { size: A4 portrait; margin: 0; }
+    body { background: none; padding: 0; }
+    .toolbar { display: none !important; }
+    .a4-page { box-shadow: none; border: none; width: 210mm; height: 297mm; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <span><strong>Chapter VII:</strong> 7 Anime &amp; Sketch Ledger 2 (52-Page PDF Gallery — 8 Selected Plates)</span>
+    <button class="btn-print" onclick="window.print()">Print / Save as A4 PDF</button>
+  </div>
+
+  <main class="a4-page">
+    <section class="top-section">
+      <div>
+        <div class="header-ribbon">
+          <span>Lara Stefania Faliboga • Artistic Dossier</span>
+          <span>Chapter VII • 7 Anime &amp; Sketch Ledger • Berlin 2026</span>
+        </div>
+
+        <div class="hero-block">
+          <div class="hero-title">
+            <h1>Anime &amp; Sketch Ledger 📒 2</h1>
+            <p class="subtitle">
+              A curated selection from Lara’s 52-page <strong>Sketch Ledger</strong>—showcasing expressive anime character design, dynamic linework, and imaginative visual storytelling on paper.
+            </p>
+          </div>
+
+          <aside class="facts-card">
+            <h3>Sketchbook Snapshot</h3>
+            <div class="fact-row"><span class="fact-label">Source</span><span class="fact-val">Sketch Ledger 📒 2 (PDF)</span></div>
+            <div class="fact-row"><span class="fact-label">Volume</span><span class="fact-val">52 Illustrated Pages</span></div>
+            <div class="fact-row"><span class="fact-label">Date</span><span class="fact-val">Dec 2026</span></div>
+            <div class="fact-row"><span class="fact-label">Archive</span><span class="fact-val"><a href="https://drive.google.com/file/d/1oK9KgDRUJCSkrVab_Y-Yi9qHWnoBx09v/view?usp=drivesdk" target="_blank" style="color:var(--accent-plum);text-decoration:none;font-weight:700;">Open Full PDF ↗</a></span></div>
+          </aside>
+        </div>
+
+        <h2 class="section-heading">Selected Sketch Ledger Gallery (8 Plates from 52 Pages)</h2>
+
+        <div class="gallery-grid">
+          <a class="gallery-card" href="https://drive.google.com/file/d/1oK9KgDRUJCSkrVab_Y-Yi9qHWnoBx09v/view?usp=drivesdk#page=1" target="_blank">
+            <div class="gallery-thumb">
+              <img src="https://drive.google.com/thumbnail?id=1oK9KgDRUJCSkrVab_Y-Yi9qHWnoBx09v&sz=w500" alt="Sketch Ledger Page 1" onerror="this.style.display='none'">
+              <div class="thumb-fallback"><span>P. 01</span><small>Ledger Cover</small></div>
+            </div>
+            <div class="gallery-meta"><strong>Plate 01 • Page 1</strong><span>View ↗</span></div>
+          </a>
+
+          <a class="gallery-card" href="https://drive.google.com/file/d/1oK9KgDRUJCSkrVab_Y-Yi9qHWnoBx09v/view?usp=drivesdk#page=6" target="_blank">
+            <div class="gallery-thumb">
+              <div class="thumb-fallback"><span>P. 06</span><small>Sketch Plate</small></div>
+            </div>
+            <div class="gallery-meta"><strong>Plate 02 • Page 6</strong><span>View ↗</span></div>
+          </a>
+
+          <a class="gallery-card" href="https://drive.google.com/file/d/1oK9KgDRUJCSkrVab_Y-Yi9qHWnoBx09v/view?usp=drivesdk#page=12" target="_blank">
+            <div class="gallery-thumb">
+              <div class="thumb-fallback"><span>P. 12</span><small>Sketch Plate</small></div>
+            </div>
+            <div class="gallery-meta"><strong>Plate 03 • Page 12</strong><span>View ↗</span></div>
+          </a>
+
+          <a class="gallery-card" href="https://drive.google.com/file/d/1oK9KgDRUJCSkrVab_Y-Yi9qHWnoBx09v/view?usp=drivesdk#page=19" target="_blank">
+            <div class="gallery-thumb">
+              <div class="thumb-fallback"><span>P. 19</span><small>Sketch Plate</small></div>
+            </div>
+            <div class="gallery-meta"><strong>Plate 04 • Page 19</strong><span>View ↗</span></div>
+          </a>
+
+          <a class="gallery-card" href="https://drive.google.com/file/d/1oK9KgDRUJCSkrVab_Y-Yi9qHWnoBx09v/view?usp=drivesdk#page=26" target="_blank">
+            <div class="gallery-thumb">
+              <div class="thumb-fallback"><span>P. 26</span><small>Sketch Plate</small></div>
+            </div>
+            <div class="gallery-meta"><strong>Plate 05 • Page 26</strong><span>View ↗</span></div>
+          </a>
+
+          <a class="gallery-card" href="https://drive.google.com/file/d/1oK9KgDRUJCSkrVab_Y-Yi9qHWnoBx09v/view?usp=drivesdk#page=34" target="_blank">
+            <div class="gallery-thumb">
+              <div class="thumb-fallback"><span>P. 34</span><small>Sketch Plate</small></div>
+            </div>
+            <div class="gallery-meta"><strong>Plate 06 • Page 34</strong><span>View ↗</span></div>
+          </a>
+
+          <a class="gallery-card" href="https://drive.google.com/file/d/1oK9KgDRUJCSkrVab_Y-Yi9qHWnoBx09v/view?usp=drivesdk#page=42" target="_blank">
+            <div class="gallery-thumb">
+              <div class="thumb-fallback"><span>P. 42</span><small>Sketch Plate</small></div>
+            </div>
+            <div class="gallery-meta"><strong>Plate 07 • Page 42</strong><span>View ↗</span></div>
+          </a>
+
+          <a class="gallery-card" href="https://drive.google.com/file/d/1oK9KgDRUJCSkrVab_Y-Yi9qHWnoBx09v/view?usp=drivesdk#page=52" target="_blank">
+            <div class="gallery-thumb">
+              <div class="thumb-fallback"><span>P. 52</span><small>Final Plate</small></div>
+            </div>
+            <div class="gallery-meta"><strong>Plate 08 • Page 52</strong><span>View ↗</span></div>
+          </a>
+        </div>
+      </div>
+
+      <div class="synergy-bar">
+        <div>
+          <strong>From Sketchbook to Stage:</strong> Character drawing sharpens Lara’s sense of facial expression, silhouette, and storytelling across every performance.
+        </div>
+        <a class="media-link" href="index.html" style="white-space:nowrap;margin-left:10px;">← Back to Main Portfolio</a>
+      </div>
+    </section>
+
+    <footer class="teacher-footer">
+      <div class="tribute-eyebrow">
+        <span>Visual Storytelling Archive • Sketch Ledger 2 (52 Pages)</span>
+        <span>Berlin 2026</span>
+      </div>
+
+      <div class="tribute-grid">
+        <div class="photo-wrap">
+          <img src="https://drive.google.com/thumbnail?id=1oK9KgDRUJCSkrVab_Y-Yi9qHWnoBx09v&sz=w400" alt="Sketch Ledger 2 Cover" onerror="this.style.display='none'">
+          <div class="monogram">
+            <span>52P</span>
+            <small>Ledger 2</small>
+          </div>
+        </div>
+
+        <div class="bio">
+          <div class="role-tag">Full Illustrated Sketchbook PDF &amp; Video Archive</div>
+          <h3>Sketch Ledger 📒 2 — 20261206-142804.pdf</h3>
+          <p>
+            Browse all 52 illustrated pages in Google Drive, or watch the companion drawing showcase videos (<strong>20261205_190244.mp4</strong> and <strong>20261205_190745.mp4</strong>) inside the <strong>Cartoons &amp; Anime</strong> folder.
+          </p>
+          <div class="footer-links">
+            <a href="https://drive.google.com/file/d/1oK9KgDRUJCSkrVab_Y-Yi9qHWnoBx09v/view?usp=drivesdk" target="_blank">Open Sketch Ledger 2 PDF ↗</a>
+            <a href="https://drive.google.com/drive/folders/1VxiTlWkxUpoFEi3d3eXpTnm7mlDO5O-M" target="_blank">Cartoons &amp; Anime Folder ↗</a>
+          </div>
+        </div>
+
+        <div class="qr-box">
+          <div id="qrcode-ch7"></div>
+          <span class="qr-caption">Scan Ledger</span>
+        </div>
+      </div>
+
+      <div class="bottom-meta">
+        <span>Lara Stefania Faliboga • Contact: info@larafaliboga.com (Parent/Guardian Managed)</span>
+        <span>Languages: German, Romanian, English</span>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    new QRCode(document.getElementById("qrcode-ch7"), {
+      text: "https://drive.google.com/file/d/1oK9KgDRUJCSkrVab_Y-Yi9qHWnoBx09v/view?usp=drivesdk",
+      width: 124, height: 124,
+      colorDark: "#1F1D1B", colorLight: "#FFFFFF",
+      correctLevel: QRCode.CorrectLevel.M
+    });
+  </script>
+</body>
+</html>

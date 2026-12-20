@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lara Stefania — Wandering Through Words & Cultures (A4 Editorial Edition)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  :root {
+    --bg-canvas: #EDEAE4;
+    --paper: #FAF8F5;
+    --ink-primary: #1F1D1B;
+    --ink-secondary: #58524C;
+    --accent-gold: #B48A4E;
+    --accent-teal: #2E6F73;
+    --tint-warm: #F2EDE4;
+    --tint-teal: #EBF2F2;
+    --border-subtle: #E2DBD0;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 16px;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .toolbar {
+    width: 210mm;
+    max-width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    padding: 10px 16px;
+    background: #FFFFFF;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    font-size: 13px;
+  }
+
+  .toolbar span { color: var(--ink-secondary); font-weight: 500; }
+
+  .btn-print {
+    background: var(--ink-primary);
+    color: #FFFFFF;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-print:hover { background: var(--accent-teal); }
+
+  .a4-page {
+    width: 210mm;
+    height: 297mm;
+    background: var(--paper);
+    box-shadow: 0 12px 36px rgba(31, 29, 27, 0.14);
+    display: grid;
+    grid-template-rows: 2fr 1fr;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid #DCD5C9;
+  }
+
+  .top-section {
+    padding: 13mm 15mm 10mm 15mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-bottom: 1.5px solid var(--accent-gold);
+  }
+
+  .header-ribbon {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 9.5px;
+    text-transform: uppercase;
+    letter-spacing: 1.8px;
+    color: var(--accent-gold);
+    font-weight: 700;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .hero-block {
+    margin-top: 8px;
+    display: grid;
+    grid-template-columns: 1.35fr 0.65fr;
+    gap: 16px;
+    align-items: start;
+  }
+
+  .hero-title h1 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 31px;
+    font-weight: 700;
+    line-height: 1.08;
+    color: var(--ink-primary);
+    letter-spacing: -0.3px;
+  }
+
+  .hero-title .subtitle {
+    margin-top: 5px;
+    font-size: 12.2px;
+    color: var(--ink-secondary);
+    line-height: 1.45;
+  }
+
+  .motto-box {
+    margin-top: 10px;
+    background: var(--tint-warm);
+    border-left: 3px solid var(--accent-teal);
+    padding: 8px 12px;
+    border-radius: 0 6px 6px 0;
+  }
+
+  .motto-box p {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--ink-primary);
+    line-height: 1.3;
+  }
+
+  .motto-box span {
+    display: block;
+    margin-top: 2px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-style: normal;
+    font-size: 9.5px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--accent-teal);
+    font-weight: 700;
+  }
+
+  .facts-card {
+    background: #FFFFFF;
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 10.5px;
+  }
+
+  .facts-card h3 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink-primary);
+    border-bottom: 1px solid var(--border-subtle);
+    padding-bottom: 4px;
+    margin-bottom: 6px;
+  }
+
+  .fact-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+  .fact-label { color: var(--ink-secondary); font-weight: 600; }
+  .fact-val { color: var(--ink-primary); text-align: right; font-weight: 500; }
+
+  .section-heading {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink-primary);
+    margin: 8px 0 6px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-heading::after { content: ""; flex: 1; height: 1px; background: var(--border-subtle); }
+
+  .activity-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .activity-card {
+    background: #FFFFFF;
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 10px 11px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .badge-date {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.9px;
+    color: var(--accent-teal);
+    background: var(--tint-teal);
+    padding: 2px 7px;
+    border-radius: 4px;
+    margin-bottom: 5px;
+    width: fit-content;
+  }
+
+  .activity-card h4 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 15.5px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 4px;
+    color: var(--ink-primary);
+  }
+
+  .activity-card p {
+    font-size: 10.2px;
+    line-height: 1.42;
+    color: var(--ink-secondary);
+    margin-bottom: 7px;
+  }
+
+  .media-links-stack { display: flex; flex-direction: column; gap: 3px; }
+  .media-link {
+    font-size: 9.7px;
+    font-weight: 600;
+    color: var(--accent-gold);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .media-link:hover { text-decoration: underline; }
+
+  .synergy-bar {
+    background: var(--tint-warm);
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    padding: 7px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10.3px;
+    color: var(--ink-secondary);
+  }
+  .synergy-bar strong { color: var(--ink-primary); }
+
+  /* BOTTOM 1/3: CULTURAL ARCHIVE & LANGUAGE COMPASS FOOTER */
+  .teacher-footer {
+    background: linear-gradient(135deg, #F4EFE6 0%, #ECE4D7 100%);
+    padding: 9mm 15mm 9mm 15mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .tribute-eyebrow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: var(--accent-teal);
+    margin-bottom: 6px;
+  }
+
+  .tribute-grid {
+    display: grid;
+    grid-template-columns: 78px 1fr 84px;
+    gap: 14px;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(180, 138, 78, 0.35);
+    border-radius: 10px;
+    padding: 10px 14px;
+  }
+
+  .photo-wrap {
+    width: 78px;
+    height: 92px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 2px solid var(--accent-gold);
+    background: #2C2723;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .photo-wrap img { width: 100%; height: 100%; object-fit: cover; position: relative; z-index: 2; }
+  .monogram {
+    position: absolute;
+    z-index: 1;
+    text-align: center;
+    color: #F5EFE6;
+    font-family: 'Cormorant Garamond', serif;
+  }
+  .monogram span { display: block; font-size: 20px; font-weight: 700; color: var(--accent-gold); }
+  .monogram small { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 7px; text-transform: uppercase; opacity: 0.85; }
+
+  .bio h3 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--ink-primary);
+    line-height: 1.15;
+  }
+  .bio .role-tag {
+    font-size: 9.6px;
+    font-weight: 700;
+    color: var(--accent-gold);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 4px;
+  }
+  .bio p { font-size: 10px; line-height: 1.42; color: var(--ink-secondary); }
+  .footer-links { margin-top: 5px; display: flex; gap: 12px; font-size: 9.5px; font-weight: 600; }
+  .footer-links a { color: var(--ink-primary); text-decoration: none; border-bottom: 1px solid var(--accent-gold); }
+
+  .qr-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #FFFFFF;
+    padding: 6px;
+    border-radius: 8px;
+    border: 1px solid var(--border-subtle);
+    text-align: center;
+  }
+  #qrcode-ch1 { width: 62px; height: 62px; }
+  #qrcode-ch1 img, #qrcode-ch1 canvas { width: 62px !important; height: 62px !important; }
+  .qr-caption { margin-top: 4px; font-size: 7.6px; font-weight: 700; letter-spacing: 0.4px; color: var(--ink-primary); text-transform: uppercase; }
+
+  .bottom-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 9px;
+    color: var(--ink-secondary);
+    padding-top: 4px;
+  }
+
+  @media print {
+    @page { size: A4 portrait; margin: 0; }
+    body { background: none; padding: 0; }
+    .toolbar { display: none !important; }
+    .a4-page { box-shadow: none; border: none; width: 210mm; height: 297mm; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <span><strong>Chapter I:</strong> Wandering Through Words &amp; Cultures</span>
+    <button class="btn-print" onclick="window.print()">Print / Save as A4 PDF</button>
+  </div>
+
+  <main class="a4-page">
+    <section class="top-section">
+      <div>
+        <div class="header-ribbon">
+          <span>Lara Stefania Faliboga • Artistic Dossier</span>
+          <span>Chapter I • Words &amp; Cultures • Berlin 2026</span>
+        </div>
+
+        <div class="hero-block">
+          <div class="hero-title">
+            <h1>Wandering Through Words &amp; Cultures</h1>
+            <p class="subtitle">
+              Born in November 2012 and based in Berlin since age five, Lara grew up naturally trilingual in German, Romanian, and English—expanding her horizon through independent self-study of Spanish, Japanese, and Korean cinema immersion.
+            </p>
+            <div class="motto-box">
+              <p>“Practice makes perfect? No. Practice makes progress? Yes and no. Practice with good feedback makes progress. Definitely Yes!”</p>
+              <span>Lara’s Golden Philosophy</span>
+            </div>
+          </div>
+
+          <aside class="facts-card">
+            <h3>Language Snapshot</h3>
+            <div class="fact-row"><span class="fact-label">Native / Daily</span><span class="fact-val">DE • RO • EN</span></div>
+            <div class="fact-row"><span class="fact-label">Self-Study</span><span class="fact-val">Spanish • Japanese</span></div>
+            <div class="fact-row"><span class="fact-label">Immersion</span><span class="fact-val">Korean Cinema</span></div>
+            <div class="fact-row"><span class="fact-label">Travel Highlight</span><span class="fact-val">2 Weeks in Japan</span></div>
+            <div class="fact-row"><span class="fact-label">Archive</span><span class="fact-val"><a href="https://drive.google.com/drive/folders/15fZbKeZ7LcdP79DsOjzu88bIxBgrcCaC" target="_blank" style="color:var(--accent-teal);text-decoration:none;font-weight:700;">Japan Discovery ↗</a></span></div>
+          </aside>
+        </div>
+
+        <h2 class="section-heading">Multilingual Milestones &amp; Cultural Archive</h2>
+
+        <div class="activity-grid">
+          <article class="activity-card">
+            <div>
+              <span class="badge-date">Foundations • 6 Languages</span>
+              <h4>Trilingual Roots &amp; Storybooks</h4>
+              <p>Growing up fluent across German, Romanian, and English in multicultural Berlin, Lara developed a deep love for English storybooks—later taking on Spanish independently out of pure curiosity.</p>
+            </div>
+            <div class="media-links-stack">
+              <a href="https://drive.google.com/file/d/1S_TwUUMqBQcEwYkRlBK6Fm_cXJCzn1dS/view?usp=drive_link" target="_blank" style="display:block;border-radius:6px;overflow:hidden;border:1px solid var(--border-subtle);margin-bottom:4px;height:68px;background:#F2EDE4;">
+                <img src="https://drive.google.com/thumbnail?id=1S_TwUUMqBQcEwYkRlBK6Fm_cXJCzn1dS&sz=w400" alt="Trilingual Roots & Storybooks" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none'">
+              </a>
+              <a class="media-link" href="https://drive.google.com/file/d/1S_TwUUMqBQcEwYkRlBK6Fm_cXJCzn1dS/view?usp=drive_link" target="_blank">📸 View Photo ↗</a>
+            </div>
+          </article>
+
+          <article class="activity-card">
+            <div>
+              <span class="badge-date">2026 • Japan Discovery</span>
+              <h4>Two-Week Journey to Japan</h4>
+              <p>After months of self-studying Japanese vocabulary, reading, and writing, Lara’s two-week trip turned textbook characters into living conversations, traditions, and daily rhythms.</p>
+            </div>
+            <div class="media-links-stack">
+              <a class="media-link" href="https://drive.google.com/file/d/1hJdV2PerwKsLiT2rTAcIyYQZreV8pxc2/view?usp=drivesdk" target="_blank">▶ VID-20261025-WA0051.mp4 ↗</a>
+              <a class="media-link" href="https://drive.google.com/file/d/1r2FO9YlekHDeYGBEKp89eL2EnnvpGuSN/view?usp=drivesdk" target="_blank">▶ VID-20261025-WA0048.mp4 ↗</a>
+              <a class="media-link" href="https://drive.google.com/file/d/1-TflKMSDew1D5VVAWBY920_vDMngsyUY/view?usp=drivesdk" target="_blank">▶ VID-20261025-WA0034.mp4 ↗</a>
+              <a class="media-link" href="https://drive.google.com/file/d/1UZH22LNWxTJPhpCMOmwKzL6iyovLwdVH/view?usp=drivesdk" target="_blank">▶ VID-20261019-WA0006.mp4 ↗</a>
+            </div>
+          </article>
+
+          <article class="activity-card">
+            <div>
+              <span class="badge-date">Ongoing • Immersion</span>
+              <h4>Korean Cinema Without Subtitles</h4>
+              <p>Alongside her K-Pop dance journey, Lara absorbs Korean naturally by watching Korean art films without subtitles—tuning her ear to intonation, emotion, and everyday expression.</p>
+            </div>
+
+          </article>
+        </div>
+      </div>
+
+      <div class="synergy-bar">
+        <div>
+          <strong>Cross-Cultural Voice:</strong> Six languages give Lara a natural bridge between Berlin, Bucharest, Tokyo, and international stages across Europe.
+        </div>
+        <a class="media-link" href="index.html" style="white-space:nowrap;margin-left:10px;">← Back to Main Portfolio</a>
+      </div>
+    </section>
+
+    <footer class="teacher-footer">
+      <div class="tribute-eyebrow">
+        <span>Cultural Discovery Archive • Japan &amp; Beyond</span>
+        <span>Berlin • Bucharest • Tokyo</span>
+      </div>
+
+      <div class="tribute-grid">
+        <div class="photo-wrap">
+          <img src="https://drive.google.com/thumbnail?id=1G0G6A0Zaq-eqiB4UJG7eaAHss38EM92m&sz=w400" alt="Japan Discovery Moment" onerror="this.style.display='none'">
+          <div class="monogram">
+            <span>JP</span>
+            <small>Discovery</small>
+          </div>
+        </div>
+
+        <div class="bio">
+          <div class="role-tag">Self-Directed Learning &amp; Global Curiosity</div>
+          <h3>Japan Discovery &amp; Introduction Archive</h3>
+          <p>
+            From English storybooks at home in Berlin to independent study of Spanish, Japanese, and Korean, Lara’s multilingual world turns curiosity into living connection. Explore her complete <strong>Japan Discovery</strong> trip clips and portrait archive in Google Drive.
+          </p>
+          <div class="footer-links">
+            <a href="https://drive.google.com/drive/folders/15fZbKeZ7LcdP79DsOjzu88bIxBgrcCaC" target="_blank">Japan Discovery Folder ↗</a>
+            <a href="https://drive.google.com/drive/folders/1PDA3X-lCymgeMFHEUU0yPSb5IcWulkiy" target="_blank">Main Portfolio Drive ↗</a>
+          </div>
+        </div>
+
+        <div class="qr-box">
+          <div id="qrcode-ch1"></div>
+          <span class="qr-caption">Japan Drive</span>
+        </div>
+      </div>
+
+      <div class="bottom-meta">
+        <span>Lara Stefania Faliboga • Contact: info@larafaliboga.com (Parent/Guardian Managed)</span>
+        <span>Languages: German, Romanian, English</span>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    new QRCode(document.getElementById("qrcode-ch1"), {
+      text: "https://drive.google.com/drive/folders/15fZbKeZ7LcdP79DsOjzu88bIxBgrcCaC",
+      width: 124, height: 124,
+      colorDark: "#1F1D1B", colorLight: "#FFFFFF",
+      correctLevel: QRCode.CorrectLevel.M
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lara Stefania Faliboga — Multidisciplinary Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #EDEAE4;
+    --paper: #FAF8F5;
+    --ink: #1F1D1B;
+    --muted: #58524C;
+    --gold: #B48A4E;
+    --crimson: #9E3A36;
+    --warm: #F2EDE4;
+    --border: #E2DBD0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.6;
+  }
+  header.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(250, 248, 245, 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .brand {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .lang-switch {
+    display: flex;
+    gap: 6px;
+  }
+  .lang-btn {
+    border: 1px solid var(--border);
+    background: #FFFFFF;
+    color: var(--ink);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .lang-btn.active {
+    background: var(--ink);
+    color: #FFFFFF;
+    border-color: var(--ink);
+  }
+  main {
+    max-width: 1020px;
+    margin: 28px auto 48px auto;
+    padding: 0 20px;
+  }
+  .hero {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 32px;
+    display: grid;
+    grid-template-columns: 1.4fr 0.6fr;
+    gap: 28px;
+    box-shadow: 0 8px 28px rgba(31, 29, 27, 0.06);
+  }
+  @media (max-width: 780px) {
+    .hero { grid-template-columns: 1fr; }
+  }
+  .ribbon {
+    font-size: 11px;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  h1 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 40px;
+    line-height: 1.08;
+    margin-bottom: 6px;
+  }
+  .tagline {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+  .lead {
+    color: var(--muted);
+    font-size: 14.5px;
+    margin-bottom: 18px;
+  }
+  .motto {
+    background: var(--warm);
+    border-left: 3px solid var(--gold);
+    padding: 12px 16px;
+    border-radius: 0 8px 8px 0;
+  }
+  .motto p {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-size: 17.5px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .motto span {
+    display: block;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--gold);
+    font-weight: 700;
+    margin-top: 4px;
+  }
+  .infobox {
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    font-size: 12.5px;
+  }
+  .infobox h2 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 18px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 6px;
+    margin-bottom: 10px;
+  }
+  .info-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 5px 0;
+    border-bottom: 1px dashed #ECE6DC;
+  }
+  .info-row:last-child { border-bottom: none; }
+  .info-row strong { color: var(--muted); font-weight: 600; }
+  .info-row span { text-align: right; }
+
+  .filter-bar {
+    margin-top: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .filter-pill {
+    border: 1px solid var(--border);
+    background: var(--paper);
+    color: var(--muted);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .filter-pill.active, .filter-pill:hover {
+    background: var(--ink);
+    color: #FFFFFF;
+    border-color: var(--ink);
+  }
+
+  .chapters {
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+  @media (max-width: 780px) {
+    .chapters { grid-template-columns: 1fr; }
+  }
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .card.muay-thai-card {
+    border: 1.5px solid #16425B;
+    border-left: 4px solid #15B7D0;
+  }
+  .chapter-tag {
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 1.4px;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .card h3 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 24px;
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+  .card p {
+    font-size: 13.5px;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .btn-link {
+    display: inline-block;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 6px;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    color: var(--ink);
+    transition: all 0.2s;
+  }
+  .btn-link:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+  .btn-primary {
+    background: #16425B;
+    color: #FFFFFF;
+    border-color: #16425B;
+  }
+  .btn-primary:hover {
+    background: #15B7D0;
+    border-color: #15B7D0;
+    color: #222725;
+  }
+
+  .contact-section {
+    margin-top: 28px;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 26px 28px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+  }
+  .contact-section h2 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 26px;
+    margin-bottom: 4px;
+  }
+  .contact-section p {
+    font-size: 13.5px;
+    color: var(--muted);
+    max-width: 560px;
+  }
+  .contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+  .btn-copy {
+    border: 1px solid var(--border);
+    background: #FFFFFF;
+    color: var(--ink);
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .btn-copy:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  footer {
+    margin-top: 24px;
+    padding: 20px;
+    text-align: center;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  footer a {
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: none;
+    border-bottom: 1px solid var(--gold);
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">🌸 Lara Stefania Faliboga</div>
+  <div class="lang-switch">
+    <button class="lang-btn active" id="btn-en" onclick="setLang('en')">🇬🇧 EN</button>
+    <button class="lang-btn" id="btn-it" onclick="setLang('it')">🇮🇹 IT</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div>
+      <div class="ribbon" data-en="Berlin, Germany" data-it="Berlino, Germania">Berlin, Germany</div>
+      <h1>Lara Stefania Faliboga</h1>
+      <div class="tagline"
+           data-en="Multidisciplinary Performer, Martial Artist, Harpist & Visual Creator"
+           data-it="Performer Multidisciplinare, Artista Marziale, Arpista e Creatrice Visiva">
+        Multidisciplinary Performer, Martial Artist, Harpist &amp; Visual Creator
+      </div>
+      <p class="lead"
+         data-en="Born in November 2012 and based in Berlin since age five, Lara is a multidisciplinary young creator, dancer, athlete, and musician bridging physical discipline and athletic precision with expressive visual and musical storytelling across six languages."
+         data-it="Nata nel novembre 2012 e residente a Berlino dall’età di cinque anni, Lara è una giovane creatrice multidisciplinare, ballerina, atleta e musicista che unisce disciplina fisica e precisione atletica alla narrazione visiva e musicale in sei lingue.">
+        Born in November 2012 and based in Berlin since age five, Lara is a multidisciplinary young creator, dancer, athlete, and musician bridging physical discipline and athletic precision with expressive visual and musical storytelling across six languages.
+      </p>
+      <div class="motto">
+        <p data-en="“Practice makes perfect? No. Practice makes progress? Yes and no. Practice with good feedback makes progress. Definitely Yes!”"
+           data-it="“La pratica rende perfetti? No. La pratica porta progresso? Sì e no. La pratica con un buon feedback porta progresso. Decisamente sì!”">
+          “Practice makes perfect? No. Practice makes progress? Yes and no. Practice with good feedback makes progress. Definitely Yes!”
+        </p>
+        <span data-en="🌟 The Golden Philosophy" data-it="🌟 La Filosofia d’Oro">🌟 The Golden Philosophy</span>
+      </div>
+    </div>
+
+    <aside class="infobox">
+      <h2 data-en="Artist Profile" data-it="Profilo Artistico">Artist Profile</h2>
+      <div class="info-row"><strong data-en="Full Name" data-it="Nome Completo">Full Name</strong><span>Lara Stefania Faliboga</span></div>
+      <div class="info-row"><strong data-en="Born" data-it="Nata">Born</strong><span>Nov 2012</span></div>
+      <div class="info-row"><strong data-en="Based in" data-it="Base">Based in</strong><span data-en="Berlin, Germany" data-it="Berlino, Germania">Berlin, Germany</span></div>
+      <div class="info-row"><strong data-en="Languages" data-it="Lingue">Languages</strong><span>DE, RO, EN, ES, JA, KO</span></div>
+      <div class="info-row"><strong data-en="Contact" data-it="Contatto">Contact</strong><span><a href="mailto:info@larafaliboga.com" style="color:var(--gold);text-decoration:none;font-weight:700;">info@larafaliboga.com</a></span></div>
+      <div class="info-row"><strong data-en="Social Media" data-it="Social Media">Social Media</strong><span data-en="None" data-it="Nessuno (gestione genitori)">None</span></div>
+    </aside>
+  </section>
+
+  <nav class="filter-bar" aria-label="Chapter filters">
+    <button class="filter-pill active" onclick="filterCards('all', this)" data-en="All Chapters" data-it="Tutti i Capitoli">All Chapters</button>
+    <button class="filter-pill" onclick="filterCards('languages', this)" data-en="🗺️ Languages" data-it="🗺️ Lingue">🗺️ Languages</button>
+    <button class="filter-pill" onclick="filterCards('dance', this)" data-en="💃 Dance & Cheer" data-it="💃 Danza e Cheer">💃 Dance &amp; Cheer</button>
+    <button class="filter-pill" onclick="filterCards('martial', this)" data-en="🥊 Muay Thai" data-it="🥊 Muay Thai">🥊 Muay Thai</button>
+    <button class="filter-pill" onclick="filterCards('music', this)" data-en="🎶 Harp" data-it="🎶 Arpa">🎶 Harp</button>
+    <button class="filter-pill" onclick="filterCards('art', this)" data-en="🎨 Anime" data-it="🎨 Anime">🎨 Anime</button>
+  </nav>
+
+  <section class="chapters" id="chapters-grid">
+    <article class="card" data-cat="languages">
+      <div>
+        <div class="chapter-tag" data-en="Chapter I" data-it="Capitolo I">Chapter I</div>
+        <h3 data-en="🗺️ Wandering Through Words & Cultures" data-it="🗺️ In Viaggio tra Parole e Culture">🗺️ Wandering Through Words &amp; Cultures</h3>
+        <p data-en="Growing up naturally trilingual in German, Romanian, and English, Lara self-studies Spanish, Japanese (including a two-week trip to Japan), and Korean through film immersion."
+           data-it="Cresciuta naturalmente trilingue in tedesco, rumeno e inglese, Lara studia da autodidatta spagnolo, giapponese (incluso un viaggio di due settimane in Giappone) e coreano.">
+          Growing up naturally trilingual in German, Romanian, and English, Lara self-studies Spanish, Japanese (including a two-week trip to Japan), and Korean through film immersion.
+        </p>
+      </div>
+      <div class="links">
+        <a class="btn-link" href="lara-chapter1-words-cultures.html"
+           data-en="Explore Words & Cultures Page →"
+           data-it="Esplora Lingue e Culture →">
+          Explore Words &amp; Cultures Page →
+        </a>
+      </div>
+    </article>
+
+    <article class="card" data-cat="dance">
+      <div>
+        <div class="chapter-tag" data-en="Chapter II" data-it="Capitolo II">Chapter II</div>
+        <h3 data-en="💃 First Steps & Early Dance Beginnings" data-it="💃 Primi Passi e Danza">💃 First Steps &amp; Early Dance Beginnings</h3>
+        <p data-en="Channeling early musicality into dance classes in Bucharest (2016–2018), building posture, rhythm, and joy on stage."
+           data-it="Dalla musicalità spontanea alle lezioni di danza a Bucarest (2016–2018), sviluppando ritmo, postura e gioia scenica.">
+          Channeling early musicality into dance classes in Bucharest (2016–2018), building posture, rhythm, and joy on stage.
+        </p>
+      </div>
+      <div class="links">
+        <a class="btn-link" href="lara-chapter2-early-dance.html"
+           data-en="Explore Early Dance Page →"
+           data-it="Esplora Primi Passi e Danza →">
+          Explore Early Dance Page →
+        </a>
+      </div>
+    </article>
+
+    <article class="card" data-cat="dance">
+      <div>
+        <div class="chapter-tag" data-en="Chapter III" data-it="Capitolo III">Chapter III</div>
+        <h3 data-en="🏆 Competitive Cheerleading — Precision & Team Spirit" data-it="🏆 Cheerleading Agonistico — Precisione e Spirito di Squadra">🏆 Competitive Cheerleading — Precision &amp; Team Spirit</h3>
+        <p data-en="Started in 2022 in Berlin, representing Germany internationally at events including the Nordic All Level Championship 2025 and Regio Nord 2026."
+           data-it="Iniziato nel 2022 a Berlino, rappresenta la Germania a livello internazionale tra cui il Nordic All Level Championship 2025 e Regio Nord 2026.">
+          Started in 2022 in Berlin, representing Germany internationally at events including the Nordic All Level Championship 2025 and Regio Nord 2026.
+        </p>
+      </div>
+      <div class="links">
+        <a class="btn-link" href="lara-chapter3-cheerleading.html"
+           data-en="Explore Cheerleading Page →"
+           data-it="Esplora Cheerleading →">
+          Explore Cheerleading Page →
+        </a>
+      </div>
+    </article>
+
+    <article class="card" data-cat="dance">
+      <div>
+        <div class="chapter-tag" data-en="Chapter IV" data-it="Capitolo IV">Chapter IV</div>
+        <h3 data-en="✨ K-Pop Ascension" data-it="✨ 4 Ascesa K-Pop">✨ K-Pop Ascension</h3>
+        <p data-en="Certified K-Pop dance training under instructor Xinye Tan in Berlin-Wedding, progressing to live festival stages and Random Dance challenges."
+           data-it="Danza K-Pop certificata con l’insegnante Xinye Tan a Berlino-Wedding, fino ai palchi dei festival dal vivo e alle sfide Random Dance.">
+          Certified K-Pop dance training under instructor Xinye Tan in Berlin-Wedding, progressing to live festival stages and Random Dance challenges.
+        </p>
+      </div>
+      <div class="links">
+        <a class="btn-link" href="lara-kpop-a4-example1-editorial.html"
+           data-en="Explore K-Pop & Xinye Tan Page →"
+           data-it="Esplora K-Pop & Xinye Tan →">
+          Explore K-Pop &amp; Xinye Tan Page →
+        </a>
+      </div>
+    </article>
+
+    <article class="card muay-thai-card" data-cat="martial">
+      <div>
+        <div class="chapter-tag" style="color:#16425B;" data-en="Chapter V" data-it="Capitolo V">Chapter V</div>
+        <h3 data-en="🥊 Muay Thai Kickboxing" data-it="🥊 Muay Thai Kickboxing">🥊 Muay Thai Kickboxing</h3>
+        <p data-en="In 2026, Lara began Muay Thai under professional athlete Bridget Walsh at Berlin’s Chimosa studio—sharpening balance, switch kicks, bag timing, and explosive core power."
+           data-it="Nel 2026 Lara ha iniziato Muay Thai con l’atleta professionista Bridget Walsh presso lo studio Chimosa di Berlino—affinando equilibrio, timing al sacco e potenza del core.">
+          In 2026, Lara began Muay Thai under professional athlete Bridget Walsh at Berlin’s Chimosa studio—sharpening balance, switch kicks, bag timing, and explosive core power.
+        </p>
+      </div>
+      <div class="links">
+        <a class="btn-link btn-primary" href="lara-muaythai-bridget-footer-optionA-dark.html"
+           data-en="Explore Muay Thai & Coach Bridget Walsh Page →"
+           data-it="Esplora la pagina Muay Thai & Coach Bridget Walsh →">
+          Explore Muay Thai &amp; Coach Bridget Walsh Page →
+        </a>
+      </div>
+    </article>
+
+    <article class="card" data-cat="music">
+      <div>
+        <div class="chapter-tag" data-en="Chapter VI" data-it="Capitolo VI">Chapter VI</div>
+        <h3 data-en="🎶 Harp Evolution" data-it="🎶 Evoluzione all’Arpa">🎶 Harp Evolution</h3>
+        <p data-en="Balancing high-energy dance and martial arts with lyrical stillness under teacher Alara Acar, culminating in her June 2026 concert performance."
+           data-it="Equilibra energia e danza con la quiete lirica dell’arpa sotto la guida di Alara Acar, culminata nel concerto di giugno 2026.">
+          Balancing high-energy dance and martial arts with lyrical stillness under teacher Alara Acar, culminating in her June 2026 concert performance.
+        </p>
+      </div>
+      <div class="links">
+        <a class="btn-link" href="lara-harp-a4-example1-editorial.html"
+           data-en="Explore Harp & Alara Acar Page →"
+           data-it="Esplora Arpa & Alara Acar →">
+          Explore Harp &amp; Alara Acar Page →
+        </a>
+      </div>
+    </article>
+
+    <article class="card" data-cat="art">
+      <div>
+        <div class="chapter-tag" style="color:#7C527A;" data-en="Chapter VII" data-it="Capitolo VII">Chapter VII</div>
+        <h3 data-en="🎨 7 Anime" data-it="🎨 7 Anime">🎨 7 Anime</h3>
+        <p data-en="With pencil and paper, Lara brings expressive anime and cartoon characters to life—exploring stylized emotion, bold linework, and imaginative storytelling."
+           data-it="Con matita e carta, Lara dà vita a personaggi anime e cartoon espressivi, esplorando emozioni stilizzate, linee decise e narrazione visiva.">
+          With pencil and paper, Lara brings expressive anime and cartoon characters to life—exploring stylized emotion, bold linework, and imaginative storytelling.
+        </p>
+      </div>
+      <div class="links">
+        <a class="btn-link" href="lara-chapter7-anime.html"
+           data-en="Explore Anime Gallery Page →"
+           data-it="Esplora la Galleria Anime →">
+          Explore Anime Gallery Page →
+        </a>
+      </div>
+    </article>
+  </section>
+
+  <section class="contact-section" id="contact">
+    <div>
+      <div class="chapter-tag" style="margin-bottom:4px;" data-en="Inquiries & Correspondence" data-it="Richieste e Corrispondenza">Inquiries &amp; Correspondence</div>
+      <h2 data-en="💌 Connect & Say Hello" data-it="💌 Connect & Say Hello">💌 Connect &amp; Say Hello</h2>
+      <p data-en="Lara does not maintain active public social media accounts. For collaborations, exhibition inquiries, or additional materials, please reach out via email (managed with parent/guardian oversight)."
+         data-it="Lara non gestisce profili social pubblici attivi. Per collaborazioni, proposte espositive o materiale aggiuntivo, è possibile contattare via email (con la supervisione dei genitori/tutori).">
+        Lara does not maintain active public social media accounts. For collaborations, exhibition inquiries, or additional materials, please reach out via email (managed with parent/guardian oversight).
+      </p>
+    </div>
+    <div class="contact-actions">
+      <a class="btn-link btn-primary" href="mailto:info@larafaliboga.com">info@larafaliboga.com</a>
+      <button class="btn-copy" id="copy-btn" onclick="copyEmail()" data-en="Copy Email" data-it="Copia Email">Copy Email</button>
+      <a class="btn-link" href="https://drive.google.com/drive/folders/1PDA3X-lCymgeMFHEUU0yPSb5IcWulkiy" target="_blank" data-en="🎥 Full Drive Archive ↗" data-it="🎥 Archivio Drive Completo ↗">🎥 Full Drive Archive ↗</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>
+      <span>Languages: German, Romanian, English</span>
+      &nbsp;|&nbsp;
+      <span data-en="Contact:" data-it="Contatto:">Contact:</span>
+      <a href="mailto:info@larafaliboga.com">info@larafaliboga.com</a>
+    </p>
+  </footer>
+</main>
+
+<script>
+  function setLang(lang) {
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    document.getElementById('btn-it').classList.toggle('active', lang === 'it');
+    document.querySelectorAll('[data-en]').forEach(el => {
+      el.textContent = el.getAttribute('data-' + lang);
+    });
+    document.documentElement.lang = lang;
+  }
+
+  function filterCards(cat, btn) {
+    document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('#chapters-grid .card').forEach(card => {
+      if (cat === 'all' || card.getAttribute('data-cat') === cat) {
+        card.style.display = 'flex';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+
+  function copyEmail() {
+    navigator.clipboard.writeText('info@larafaliboga.com').then(() => {
+      const btn = document.getElementById('copy-btn');
+      const isIt = document.documentElement.lang === 'it';
+      btn.textContent = isIt ? 'Copiato!' : 'Copied!';
+      setTimeout(() => {
+        btn.textContent = isIt ? 'Copia Email' : 'Copy Email';
+      }, 1800);
+    });
+  }
+</script>
+</body>
+</html>
